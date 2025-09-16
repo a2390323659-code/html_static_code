@@ -1,0 +1,328 @@
+```
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>冉升园餐厅介绍二维码生成器</title>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f6f2;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(to right, #d4a574, #b5834f);
+            border-radius: 10px;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+        
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .info-section {
+            flex: 2;
+            min-width: 300px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .qr-section {
+            flex: 1;
+            min-width: 250px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        h2 {
+            color: #8b5a2b;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e4d5c3;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .highlight {
+            font-weight: bold;
+            color: #8b5a2b;
+        }
+        
+        .dishes {
+            margin-top: 20px;
+        }
+        
+        .dish-item {
+            margin-bottom: 15px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .dish-item:before {
+            content: "•";
+            color: #b5834f;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .dish-name {
+            font-weight: bold;
+            color: #8b5a2b;
+        }
+        
+        #qrcode {
+            margin: 20px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn {
+            background: #8b5a2b;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+            margin: 10px 5px;
+        }
+        
+        .btn:hover {
+            background: #6d4627;
+        }
+        
+        .image-placeholder {
+            height: 200px;
+            background-color: #e4d5c3;
+            border-radius: 8px;
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #8b5a2b;
+            font-style: italic;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media print {
+            .btn, .qr-section {
+                display: none;
+            }
+            
+            body, .info-section {
+                background: white;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>双河冉升园</h1>
+        <p class="subtitle">传统四合院中的云南美食文化</p >
+    </header>
+    
+    <div class="container">
+        <div class="info-section">
+            <h2>餐厅介绍</h2>
+            <p><span class="highlight">双河冉升园</span>位于云南省昆明市晋宁区昆阳街道58号南大场内，是一座占地约1000平方米的传统四合院建筑。这里不仅是用餐之地，更是承载地方文化与美食记忆的空间。</p >
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 20px 0;">
+                <img src="餐厅外观1.jpg" alt="餐厅外观1" style="width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                <img src="餐厅外观2.jpg" alt="餐厅外观2" style="width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+            </div>
+            
+            <p>自1994年创立以来，冉升园从最初的四张小饭桌起步，逐步发展成为可容纳400余人同时就餐的知名餐饮品牌。三十年风雨兼程，餐厅始终秉持"做良心食品，创诚信企业"的服务理念，将自然生态与彝家美食相融合，打造出集文化底蕴与美食体验于一体的生态美食文化城。</p >
+            
+            <p>"冉升园"其名，寓意如朝阳初升、稳步向上，既体现企业对稳健经营的重视，也寄托持续进步的美好愿景。多年来，餐厅不仅深受晋宁本地食客喜爱，更吸引了全国各地游客前来体验，成为品味云南地方特色的重要目的地。</p >
+            
+            <h2>特色菜品</h2>
+            
+            <div class="dishes">
+                <div class="dish-item">
+                    <span class="dish-name">风味大干巴</span>：选用优质牛肉经腌制、风干、滚油大火烧制而成。
+                </div>
+                
+                <div class="dish-item">
+                    <span class="dish-name">边疆小炒鸡</span>：以本地土鸡为主料，搭配本地新鲜辣椒翻炒，肉质鲜嫩汁浓。
+                </div>
+                
+                <div class="dish-item">
+                    <span class="dish-name">酸菜鱼</span>：采用新鲜湖鱼与自制酸菜，酸辣开胃。
+                </div>
+                
+                <div class="dish-item">
+                    <span class="dish-name">啤酒鸭</span>：以啤酒炖煮入味，香辣甜畅，酒香四溢。
+                </div>
+                
+                <div class="dish-item">
+                    <span class="dish-name">特色小卤鸭</span>：精选新鲜小蛋鸭，以秘制卤方慢火卤制，肉质细嫩，卤香醇厚，成为备受喜爱的新招牌。
+                </div>
+                <div class="dish-item">
+                    <span class="dish-name">本地新鲜野生菌(季节性)</span>：见手青和干巴菌精选优质本地菌可搭配干椒和青椒，采用传统彝家烹饪工艺菌香浓郁，展现云南的独特风味。
+                </div>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 20px 0;">
+                <img src="特色菜品1.jpg" alt="特色菜品1" style="width: 100%; height: 220px; object-fit: cover; border-radius: 8px;">
+                <img src="特色菜品2.jpg" alt="特色菜品2" style="width: 100%; height: 220px; object-fit: cover; border-radius: 8px;">
+                <img src="特色菜品3.jpg" alt="特色菜品3" style="width: 100%; height: 220px; object-fit: cover; border-radius: 8px;">
+            </div>
+            
+            <p>冉升园不断挖掘地方饮食文化，推出多道融合传统与现代口味的菜肴，坚持选用本地新鲜食材，注重原汁原味，让顾客在享受美食的同时感受云南饮食文化的魅力。</p >
+            
+            <h2>环境与服务</h2>
+            <p>在环境方面，餐厅保留了传统四合院格局，青砖灰瓦与木雕窗花彰显地方建筑韵味。院落中央设有停车场，可停放约20辆车，方便顾客使用。虽未设置石桌石凳，但绿树花草点缀其间，营造出自然生态与人文气息相融合的用餐氛围。</p >
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 20px 0;">
+                <img src="环境和服务1.jpg" alt="环境与服务1" style="width: 100%; height: 400px; object-fit: cover; border-radius: 8px;">
+                <img src="环境和服务2.jpg" alt="环境与服务2" style="width: 100%; height: 400px; object-fit: cover; border-radius: 8px;">
+            </div>
+            
+            <p>冉升园始终将食品安全与服务质量视为生命线，从食材采购到烹饪出品严格把关，确保顾客吃得放心、满意。"食品是良心工程，诚信是立店之本"的理念深入每一位员工的日常工作中，为餐厅赢得了良好的口碑和广泛的认可。</p >
+            
+            <h2>未来展望</h2>
+            <p>未来，冉升园将继续以稳步向上的姿态，深耕地方饮食文化，提升服务品质，打造更具特色的餐饮体验。这里不仅是品尝美食的场所，更是感受云南风情与彝家文化的重要窗口。如其名所寓，冉升园将持续如旭日般升起，以更美好的姿态迎接八方来客。</p >
+        </div>
+        
+        <div class="qr-section">
+            <h2>欢迎到店用餐</h2>
+            <p>扫描下方二维码添加餐厅联系方式</p >
+            
+            <div style="width: 220px; max-width: 100%; margin: 10px auto 20px;">
+                <img src="老板二维码.jpg" alt="老板二维码" style="width: 100%; height: auto; display: block; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            </div>
+            
+            <button class="btn" onclick="window.print()">打印介绍</button>
+            
+            <div style="width: 100%; margin-top: 20px;">
+                <img src="荣誉证书.jpg" alt="荣誉证书" style="width: 100%; max-height: 2000px; object-fit: cover; border-radius: 8px;">
+            </div>
+            
+            <div style="width: 100%; margin-top: 10px;">
+                <img src="文化活动照片1.jpg" alt="文化活动照片" style="width: 100%; max-height: 150px; object-fit: cover; border-radius: 8px;">
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>双河冉升园 © 2024 | 地址：云南省昆明市晋宁区昆阳街道58号南大场内 | 电话：13888304916</p >
+    </footer>
+
+    <script>
+        // 生成二维码的函数
+        function generateQRCode() {
+            const qrcodeContainer = document.getElementById('qrcode');
+            if (!qrcodeContainer) {
+                return;
+            }
+            // 清除之前的二维码
+            qrcodeContainer.innerHTML = '';
+            // 获取要编码的文本
+            const content = `双河冉升园餐厅介绍
+
+地址：云南省昆明市晋宁区昆阳街道58号南大场内
+占地面积：约1000平方米的传统四合院建筑
+创立时间：1994年
+容纳能力：400余人同时就餐
+
+经营理念："做良心食品，创诚信企业"
+特色：将自然生态与彝家美食相融合
+
+招牌菜品：
+- 风味大干巴：优质牛肉腌制、风干、烤制，香韧有嚼劲
+- 黄焖鸡：本地土鸡配秘制酱汁焖煮，肉质鲜嫩汁浓
+- 酸菜鱼：新鲜湖鱼与自制酸菜，酸辣开胃
+- 啤酒鸭：啤酒炖煮，酥烂入味，酒香四溢
+- 特色小卤鸭：秘制卤方慢火卤制，肉质细嫩，卤香醇厚
+
+环境特色：传统四合院格局，青砖灰瓦与木雕窗花，自然生态与人文气息相融合
+
+未来愿景：继续以稳步向上的姿态，深耕地方饮食文化，提升服务品质，打造更具特色的餐饮体验。
+
+欢迎光临冉升园，体验云南风情与彝家文化！`;
+            
+            // 生成二维码
+            QRCode.toCanvas(document.getElementById('qrcode'), content, {
+                width: 200,
+                margin: 1,
+                color: {
+                    dark: '#8b5a2b',
+                    light: '#ffffff'
+                }
+            }, function(error) {
+                if (error) console.error(error);
+                console.log('二维码生成成功！');
+            });
+        }
+        
+        // 页面加载时自动生成二维码
+        window.onload = generateQRCode;
+    </script>
+</body>
+</html>
+```
